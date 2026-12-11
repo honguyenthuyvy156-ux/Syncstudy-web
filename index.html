@@ -1,0 +1,3308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SyncStudy — Không gian học tập &amp; làm việc nhóm rực rỡ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f5f3ff;
+      --mesh-bg:
+        radial-gradient(at 0% 0%, rgba(168, 85, 247, 0.22) 0px, transparent 48%),
+        radial-gradient(at 95% 5%, rgba(236, 72, 153, 0.20) 0px, transparent 45%),
+        radial-gradient(at 88% 92%, rgba(6, 182, 212, 0.20) 0px, transparent 48%),
+        radial-gradient(at 8% 88%, rgba(245, 158, 11, 0.16) 0px, transparent 45%),
+        #f8f7ff;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-2: #f5f3ff;
+      --surface-3: #ede9fe;
+      --text: #1e1b4b;
+      --text-2: #3730a3;
+      --muted: #64748b;
+
+      --grad-brand: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+      --grad-cyan: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+      --grad-sunset: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+      --grad-emerald: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+      --grad-amber: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --primary-soft: rgba(124, 58, 237, 0.12);
+      --border: rgba(139, 92, 246, 0.18);
+      --border-strong: rgba(139, 92, 246, 0.32);
+
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #e11d48;
+      --danger-bg: #ffe4e6;
+      --info: #0284c7;
+      --info-bg: #e0f2fe;
+
+      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 14px rgba(99, 102, 241, 0.08);
+      --shadow: 0 12px 32px rgba(124, 58, 237, 0.12);
+      --shadow-lg: 0 24px 54px rgba(76, 29, 149, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      background: var(--mesh-bg);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* Decorative Floating Blobs */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      z-index: -1;
+      opacity: 0.55;
+      pointer-events: none;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .bg-orb.one {
+      width: 340px;
+      height: 340px;
+      background: #c084fc;
+      top: -80px;
+      left: -60px;
+    }
+    .bg-orb.two {
+      width: 320px;
+      height: 320px;
+      background: #f472b6;
+      bottom: -90px;
+      right: -50px;
+      animation-delay: -5s;
+    }
+    .bg-orb.three {
+      width: 260px;
+      height: 260px;
+      background: #38bdf8;
+      top: 42%;
+      left: 55%;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -24px) scale(1.08); }
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      background: var(--grad-brand);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, opacity 0.15s ease;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.34);
+    }
+
+    button:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    button.secondary {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    button.secondary:hover {
+      background: var(--surface-2);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.14);
+    }
+
+    button.secondary.active-chip {
+      background: var(--grad-amber);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.32);
+    }
+
+    button.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fecdd3;
+      box-shadow: none;
+    }
+
+    button.danger:hover {
+      background: #fecdd3;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.16);
+    }
+
+    button.ghost {
+      background: transparent;
+      color: var(--muted);
+      box-shadow: none;
+      padding: 5px 8px;
+    }
+
+    button.ghost:hover {
+      background: var(--surface-3);
+      color: var(--primary);
+      box-shadow: none;
+      transform: none;
+    }
+
+    button.small {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--text);
+      font-size: 13.5px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-soft);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-width: 390px;
+    }
+
+    .toast {
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      animation: slideInToast 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .toast.success { border-left: 5px solid #10b981; }
+    .toast.warn { border-left: 5px solid #f59e0b; }
+    .toast.error { border-left: 5px solid #f43f5e; }
+
+    @keyframes slideInToast {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Confirm Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 27, 75, 0.48);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9000;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface-solid);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 24px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .modal-box p {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Lobby */
+    .lobby-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lobby-card {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lobby-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--grad-brand);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--grad-brand);
+      color: #fff;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 22px rgba(168, 85, 247, 0.38);
+    }
+
+    .lobby-card h1 {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+    }
+
+    .lobby-card > p {
+      margin: 6px 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .feature-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+
+    .feature-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .room-code-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .room-code-row button {
+      white-space: nowrap;
+    }
+
+    .lobby-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .status-note {
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(236, 72, 153, 0.08));
+      border: 1px solid var(--border);
+      padding: 12px 15px;
+      border-radius: 12px;
+    }
+
+    /* Workspace */
+    .app-wrap {
+      display: none;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 20px 44px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .room-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title-top {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .room-badge {
+      background: var(--grad-brand);
+      color: #fff;
+      font-weight: 800;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      letter-spacing: 0.6px;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+    }
+
+    .user-chip-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-3);
+      color: var(--primary);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #047857;
+      background: #d1fae5;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: pulseDot 1.8s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Overview Progress & Deadline Alerts */
+    .overview-banner {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .progress-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .progress-pct {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .progress-track {
+      height: 13px;
+      width: 100%;
+      background: #ede9fe;
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6366f1, #ec4899, #f59e0b, #10b981);
+      background-size: 200% 100%;
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: shimmerBar 4s linear infinite;
+    }
+
+    @keyframes shimmerBar {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .kpi-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .kpi-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .alert-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .alert-box {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-weight: 500;
+    }
+
+    .alert-box.overdue {
+      background: linear-gradient(135deg, #ffe4e6, #fecdd3);
+      border: 1px solid #fda4af;
+      color: #9f1239;
+    }
+
+    .alert-box.due-soon {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
+
+    .alert-box.healthy {
+      background: linear-gradient(135deg, #d1fae5, #cffafe);
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    /* Colorful Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      padding: 8px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid transparent;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13.5px;
+      box-shadow: none;
+    }
+
+    .tab-btn:hover {
+      background: rgba(124, 58, 237, 0.08);
+      color: var(--primary);
+      box-shadow: none;
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active[data-tab="whiteboard"] {
+      background: var(--grad-cyan);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.34);
+    }
+
+    .tab-btn.active[data-tab="kanban"] {
+      background: var(--grad-brand);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.34);
+    }
+
+    .tab-btn.active[data-tab="docs"] {
+      background: var(--grad-emerald);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.34);
+    }
+
+    .tab-btn.active[data-tab="chat"] {
+      background: var(--grad-sunset);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.34);
+    }
+
+    .tab-btn.active[data-tab="activity"] {
+      background: var(--grad-amber);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.34);
+    }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      animation: panelFadeIn 0.22s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Whiteboard */
+    .wb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.09), rgba(99, 102, 241, 0.09));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .wb-toolbar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .wb-toolbar input[type="color"] {
+      width: 38px;
+      height: 34px;
+      padding: 2px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .wb-toolbar input[type="range"] {
+      width: 96px;
+      padding: 0;
+      accent-color: var(--primary);
+    }
+
+    .wb-stage {
+      position: relative;
+      width: 100%;
+      height: 540px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      background-image: radial-gradient(#c4b5fd 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      box-shadow: inset 0 2px 10px rgba(99, 102, 241, 0.06);
+    }
+
+    canvas#wbCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .sticky-note {
+      position: absolute;
+      width: 204px;
+      min-height: 138px;
+      background: linear-gradient(160deg, #fef08a, #fde047);
+      border: 1.5px solid #eab308;
+      border-radius: 12px;
+      box-shadow: 0 10px 22px rgba(202, 138, 4, 0.22);
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      z-index: 2;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .sticky-note.pink {
+      background: linear-gradient(160deg, #fbcfe8, #f9a8d4);
+      border-color: #ec4899;
+      box-shadow: 0 10px 22px rgba(236, 72, 153, 0.2);
+    }
+
+    .sticky-note.cyan {
+      background: linear-gradient(160deg, #bae6fd, #7dd3fc);
+      border-color: #0284c7;
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.2);
+    }
+
+    .sticky-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: grab;
+      font-size: 11px;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin-bottom: 5px;
+      user-select: none;
+    }
+
+    .sticky-header:active {
+      cursor: grabbing;
+    }
+
+    .sticky-del {
+      background: rgba(255, 255, 255, 0.5);
+      color: #1e1b4b;
+      border: none;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 14px;
+      line-height: 1.2;
+      box-shadow: none;
+    }
+
+    .sticky-del:hover {
+      background: #fee2e2;
+      color: var(--danger);
+      box-shadow: none;
+    }
+
+    .sticky-text {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: transparent;
+      resize: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1e1b4b;
+      padding: 3px;
+    }
+
+    .sticky-text:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 6px;
+      box-shadow: none;
+    }
+
+    /* Upload Progress Bar */
+    .upload-progress-wrap {
+      display: none;
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+
+    .upload-progress-wrap.active {
+      display: block;
+    }
+
+    .upload-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .upload-progress-track {
+      height: 8px;
+      background: #ede9fe;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .upload-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--grad-brand);
+      transition: width 0.2s ease;
+    }
+
+    /* Kanban & Task Enhancements */
+    .task-form {
+      display: grid;
+      grid-template-columns: 2.2fr 1.1fr 1.15fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(236, 72, 153, 0.08));
+      padding: 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .member-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .member-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .member-chip:hover {
+      background: var(--surface-3);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .member-chip.active {
+      background: var(--grad-brand);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 5px 14px rgba(124, 58, 237, 0.28);
+    }
+
+    .filter-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-right input {
+      width: 220px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+    }
+
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .kanban-col {
+      background: rgba(248, 250, 252, 0.86);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      min-height: 410px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .kanban-col[data-status="todo"] { border-top: 4px solid #8b5cf6; }
+    .kanban-col[data-status="doing"] { border-top: 4px solid #06b6d4; }
+    .kanban-col[data-status="review"] { border-top: 4px solid #f59e0b; }
+    .kanban-col[data-status="done"] { border-top: 4px solid #10b981; }
+
+    .kanban-col.drag-over {
+      background: var(--surface-3);
+      border-color: var(--primary);
+      border-style: dashed;
+      transform: scale(1.01);
+    }
+
+    .kanban-col-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 4px 2px;
+    }
+
+    .col-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+
+    .col-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .col-dot.todo { background: #8b5cf6; }
+    .col-dot.doing { background: #06b6d4; }
+    .col-dot.review { background: #f59e0b; }
+    .col-dot.done { background: #10b981; }
+
+    .col-count {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .task-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .task-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: var(--primary);
+    }
+
+    .task-card.is-overdue {
+      border-left: 5px solid var(--danger);
+    }
+
+    .task-card.is-due-soon {
+      border-left: 5px solid var(--warning);
+    }
+
+    .task-card.is-done {
+      border-left: 5px solid var(--success);
+    }
+
+    .task-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .status-badge.todo { background: #ede9fe; color: #6d28d9; }
+    .status-badge.doing { background: #cffafe; color: #0e7490; }
+    .status-badge.review { background: #fef3c7; color: #b45309; }
+    .status-badge.done { background: #d1fae5; color: #047857; }
+
+    .deadline-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .deadline-badge.normal { background: #f1f5f9; color: #475569; }
+    .deadline-badge.soon { background: #fef3c7; color: #b45309; }
+    .deadline-badge.overdue { background: #ffe4e6; color: #be123c; }
+    .deadline-badge.done-tag { background: #d1fae5; color: #047857; }
+
+    .task-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--text);
+      margin-bottom: 9px;
+      cursor: grab;
+      word-break: break-word;
+    }
+
+    .assignee-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .assignee-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .avatar-sm {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .deadline-edit-input {
+      padding: 4px 6px;
+      font-size: 11px;
+      width: auto;
+      max-width: 155px;
+      border-radius: 7px;
+    }
+
+    /* Checklist & Attachments inside Task Card */
+    .task-sub-box {
+      background: #f8f7ff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      margin-bottom: 8px;
+    }
+
+    .sub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .mini-bar {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--grad-emerald);
+      transition: width 0.25s ease;
+    }
+
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 6px;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .check-row label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    .check-row.completed span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .inline-add-row {
+      display: flex;
+      gap: 5px;
+    }
+
+    .inline-add-row input {
+      padding: 5px 8px;
+      font-size: 11.5px;
+    }
+
+    .attach-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .attach-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+    }
+
+    .attach-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .attach-link:hover {
+      text-decoration: underline;
+    }
+
+    .attach-size {
+      font-size: 10.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .attach-actions {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .task-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .task-controls select {
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Documents / Kho lưu trữ */
+    .doc-upload-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.09), rgba(6, 182, 212, 0.09));
+      padding: 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(16, 185, 129, 0.25);
+      margin-bottom: 16px;
+    }
+
+    .doc-form {
+      display: grid;
+      grid-template-columns: 1.3fr 0.95fr 1.5fr auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .doc-file-pill {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      background: #ffffff;
+      color: #047857;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .doc-file-pill.active {
+      display: flex;
+    }
+
+    .doc-filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .doc-filter-bar input {
+      max-width: 340px;
+    }
+
+    .doc-filter-bar select {
+      max-width: 210px;
+    }
+
+    .doc-list {
+      display: grid;
+      gap: 11px;
+    }
+
+    .doc-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 18px;
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+
+    .doc-item:hover {
+      transform: translateY(-2px);
+      border-color: #10b981;
+    }
+
+    .doc-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      color: var(--primary);
+      margin-right: 7px;
+    }
+
+    .doc-tag.file-badge {
+      background: #d1fae5;
+      color: #047857;
+    }
+
+    .doc-link {
+      color: #0284c7;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      word-break: break-all;
+    }
+
+    .doc-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Group Chat */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .chat-messages {
+      height: 400px;
+      overflow-y: auto;
+      padding: 16px;
+      background: linear-gradient(180deg, #fdf2f8 0%, #f5f3ff 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-empty {
+      margin: auto;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .chat-msg {
+      max-width: 76%;
+      padding: 11px 15px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      align-self: flex-start;
+    }
+
+    .chat-msg.self {
+      align-self: flex-end;
+      background: var(--grad-sunset);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.25);
+    }
+
+    .chat-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .chat-msg.self .chat-meta {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .chat-sender {
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .chat-msg.self .chat-sender {
+      color: #fff;
+    }
+
+    .chat-body {
+      font-size: 13.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .chat-footer-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+
+    .chat-del-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 0 5px;
+      font-size: 11px;
+      box-shadow: none;
+    }
+
+    .chat-msg.self .chat-del-btn {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .chat-del-btn:hover {
+      background: rgba(225, 29, 72, 0.16);
+      color: var(--danger);
+      box-shadow: none;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .chat-form textarea {
+      min-height: 46px;
+      max-height: 120px;
+      resize: vertical;
+      flex: 1;
+    }
+
+    .chat-form button {
+      height: 46px;
+      padding: 0 24px;
+      white-space: nowrap;
+      background: var(--grad-sunset);
+    }
+
+    /* Activity Log */
+    .activity-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .activity-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-left: 4px solid #f59e0b;
+      border-radius: 12px;
+      font-size: 13px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .activity-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .activity-time {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1080px) {
+      .task-form, .doc-form {
+        grid-template-columns: 1fr 1fr;
+      }
+      .overview-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .kanban-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .chat-msg {
+        max-width: 90%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .kanban-grid, .task-form, .doc-form, .lobby-actions {
+        grid-template-columns: 1fr;
+      }
+      .filter-right input {
+        width: 100%;
+      }
+      .wb-stage {
+        height: 420px;
+      }
+      .chat-messages {
+        height: 340px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Gradient Orbs -->
+  <div class="bg-orb one"></div>
+  <div class="bg-orb two"></div>
+  <div class="bg-orb three"></div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Confirm Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="confirmTitle">Xác nhận thao tác</h3>
+      <p id="confirmDesc">Bạn có chắc chắn muốn thực hiện hành động này?</p>
+      <div class="modal-actions">
+        <button id="confirmCancelBtn" type="button" class="secondary small">Hủy</button>
+        <button id="confirmOkBtn" type="button" class="danger small">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. SẢNH CHỜ TẠO / VÀO PHÒNG -->
+  <section id="lobbyScreen" class="lobby-wrap">
+    <div class="lobby-card">
+      <div class="brand-mark">
+        <div class="brand-logo">✨</div>
+        <div>
+          <h1>SyncStudy</h1>
+        </div>
+      </div>
+      <p>Không gian học tập &amp; làm việc nhóm trực tuyến đầy cảm hứng: Bảng trắng sáng tạo, Chia đầu việc trực quan, Kho lưu trữ tải tệp &lt;100MB qua Realtime Database (miễn phí gói Spark), Chat nhóm và Nhật ký hoạt động.</p>
+
+      <div class="feature-badges">
+        <span class="feature-pill">🎨 Bảng trắng &amp; Sticky Notes</span>
+        <span class="feature-pill">🚀 Kanban + Checklist</span>
+        <span class="feature-pill">📁 Kho lưu trữ &lt;100MB (RTDB)</span>
+        <span class="feature-pill">💬 Chat &amp; Nhật ký</span>
+      </div>
+
+      <div class="form-group">
+        <label for="userNameInput">Tên hiển thị của bạn</label>
+        <input id="userNameInput" type="text" placeholder="Ví dụ: Thúy Vy" maxlength="30" />
+      </div>
+
+      <div class="form-group">
+        <label for="roomCodeInput">Mã phòng (VD: SYNC-2026)</label>
+        <div class="room-code-row">
+          <input id="roomCodeInput" type="text" value="SYNC-2026" maxlength="20" placeholder="Nhập mã phòng..." />
+          <button id="randomCodeBtn" type="button" class="secondary">🎲 Mã ngẫu nhiên</button>
+        </div>
+      </div>
+
+      <div class="lobby-actions">
+        <button id="joinRoomBtn" type="button">🚀 Vào phòng ngay</button>
+        <button id="createRoomBtn" type="button" class="secondary">✨ Tạo phòng mới</button>
+      </div>
+
+      <div class="status-note">
+        Đã kết nối trực tiếp <strong>Firebase Realtime Database (syncstudy-678c2)</strong> — hỗ trợ tải file <strong>&lt; 100MB</strong> miễn phí trên gói Spark, không cần nâng cấp Blaze.
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KHÔNG GIAN LÀM VIỆC ĐỒNG BỘ -->
+  <main id="workspaceScreen" class="app-wrap">
+    <header class="topbar">
+      <div class="room-meta">
+        <div class="brand-mark" style="margin: 0;">
+          <div class="brand-logo" style="width: 34px; height: 34px; font-size: 16px; border-radius: 10px;">✨</div>
+          <strong class="brand-title-top">SyncStudy</strong>
+        </div>
+        <span class="room-badge" id="activeRoomBadge">SYNC-2026</span>
+        <span class="user-chip-top" id="activeUserLabel">Bạn: Thành viên</span>
+        <span class="sync-pill"><span class="sync-dot"></span>Đang đồng bộ</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="copyCodeBtn" type="button" class="secondary small">📋 Sao chép mã phòng</button>
+        <button id="leaveRoomBtn" type="button" class="danger small">🚪 Rời phòng</button>
+      </div>
+    </header>
+
+    <!-- THANH TIẾN ĐỘ TỔNG QUAN & CẢNH BÁO SẮP TRỄ / QUÁ HẠN -->
+    <section class="overview-banner" aria-label="Tổng quan tiến độ và cảnh báo hạn chót">
+      <div>
+        <div class="progress-header">
+          <span class="progress-title">🎯 Tiến độ tổng quan dự án / nhóm</span>
+          <span class="progress-pct" id="overallProgressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overallProgressBar"></div>
+        </div>
+        <div class="kpi-pills" id="kpiPills">
+          <span class="kpi-pill" id="kpiTotal">0 đầu việc</span>
+          <span class="kpi-pill" id="kpiDone">0 hoàn thành</span>
+          <span class="kpi-pill" id="kpiChecklist">Checklist: 0/0</span>
+        </div>
+      </div>
+
+      <div class="alert-panel" id="deadlineAlertPanel">
+        <div class="alert-box healthy">
+          <span>✅</span>
+          <span>Không có đầu việc nào quá hạn hoặc sắp trễ trong 24 giờ tới.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- THỨ TỰ CHỨC NĂNG: 1. Bảng trắng -> 2. Chia đầu việc -> 3. Kho lưu trữ -> 4. Chat nhóm -> 5. Nhật ký hoạt động -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="whiteboard" type="button">🎨 Bảng trắng</button>
+      <button class="tab-btn" data-tab="kanban" type="button">📋 Chia đầu việc <span id="taskCountBadge">(0)</span></button>
+      <button class="tab-btn" data-tab="docs" type="button">📁 Kho lưu trữ <span id="docCountBadge">(0)</span></button>
+      <button class="tab-btn" data-tab="chat" type="button">💬 Chat nhóm <span id="chatCountBadge">(0)</span></button>
+      <button class="tab-btn" data-tab="activity" type="button">⚡ Nhật ký hoạt động <span id="activityCountBadge">(0)</span></button>
+    </nav>
+
+    <!-- TAB 1: BẢNG TRẮNG -->
+    <section id="tab-whiteboard" class="panel active">
+      <div class="wb-toolbar">
+        <label>
+          🎨 Màu bút:
+          <input id="penColor" type="color" value="#7c3aed" />
+        </label>
+        <label>
+          ✏️ Nét bút:
+          <input id="penSize" type="range" min="2" max="14" value="3" />
+        </label>
+        <button id="eraserBtn" type="button" class="secondary small">🧽 Tẩy: Tắt</button>
+        <button id="addStickyBtn" type="button" class="small">🗒️ + Thêm Sticky Note</button>
+        <button id="clearBoardBtn" type="button" class="danger small">🗑️ Xóa bảng</button>
+      </div>
+
+      <div id="wbStage" class="wb-stage">
+        <canvas id="wbCanvas" width="1100" height="540"></canvas>
+        <div id="stickyLayer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CHIA ĐẦU VIỆC (KANBAN) -->
+    <section id="tab-kanban" class="panel">
+      <form id="taskForm" class="task-form">
+        <input id="taskTitleInput" type="text" placeholder="Tên đầu việc (VD: Thiết kế slide chương 2)..." required />
+        <input id="taskAssigneeInput" type="text" placeholder="Người phụ trách..." />
+        <input id="taskDeadlineInput" type="datetime-local" title="Hạn chót hoàn thành" />
+        <select id="taskStatusInput" aria-label="Trạng thái đầu việc">
+          <option value="todo">Chưa làm</option>
+          <option value="doing">Đang làm</option>
+          <option value="review">Chờ duyệt</option>
+          <option value="done">Hoàn thành</option>
+        </select>
+        <button type="submit">➕ Thêm việc</button>
+      </form>
+
+      <!-- Lọc theo thành viên, hạn chót & tìm kiếm -->
+      <div class="filter-toolbar">
+        <div class="member-chips" id="memberFilterChips">
+          <span style="font-size: 12px; font-weight: 800; color: var(--muted); margin-right: 4px;">Thành viên:</span>
+          <button type="button" class="member-chip active" data-member="ALL">Tất cả</button>
+        </div>
+        <div class="filter-right">
+          <button type="button" class="secondary small" id="filterUrgentBtn" data-urgent="0">⚠️ Sắp trễ / Quá hạn</button>
+          <input id="taskSearchInput" type="text" placeholder="🔍 Tìm đầu việc, checklist, minh chứng..." />
+        </div>
+      </div>
+
+      <div class="kanban-grid">
+        <div class="kanban-col" data-status="todo">
+          <div class="kanban-col-header">
+            <span class="col-title-wrap"><span class="col-dot todo"></span>Chưa làm</span>
+            <span class="col-count" id="count-todo">0</span>
+          </div>
+          <div id="col-todo"></div>
+        </div>
+        <div class="kanban-col" data-status="doing">
+          <div class="kanban-col-header">
+            <span class="col-title-wrap"><span class="col-dot doing"></span>Đang làm</span>
+            <span class="col-count" id="count-doing">0</span>
+          </div>
+          <div id="col-doing"></div>
+        </div>
+        <div class="kanban-col" data-status="review">
+          <div class="kanban-col-header">
+            <span class="col-title-wrap"><span class="col-dot review"></span>Chờ duyệt</span>
+            <span class="col-count" id="count-review">0</span>
+          </div>
+          <div id="col-review"></div>
+        </div>
+        <div class="kanban-col" data-status="done">
+          <div class="kanban-col-header">
+            <span class="col-title-wrap"><span class="col-dot done"></span>Hoàn thành</span>
+            <span class="col-count" id="count-done">0</span>
+          </div>
+          <div id="col-done"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KHO LƯU TRỮ (TẢI FILE < 100MB QUA REALTIME DATABASE & LINK) -->
+    <section id="tab-docs" class="panel">
+      <div class="doc-upload-card">
+        <form id="docForm" class="doc-form">
+          <input id="docTitleInput" type="text" placeholder="Tên tài liệu (tự động điền khi chọn tệp)..." />
+          <select id="docCategoryInput">
+            <option value="Tài liệu">📄 Tài liệu</option>
+            <option value="Slide">📊 Slide</option>
+            <option value="Bảng tính">📈 Bảng tính</option>
+            <option value="Hình ảnh / Media">🎬 Hình ảnh / Media</option>
+            <option value="Tệp nén">🗜️ Tệp nén (ZIP/RAR)</option>
+            <option value="Liên kết">🔗 Liên kết</option>
+          </select>
+          <input id="docUrlInput" type="text" placeholder="Dán link Drive / Docs hoặc chọn tệp bên cạnh..." />
+          <button id="docPickFileBtn" type="button" class="secondary">📤 Chọn tệp (&lt;100MB)</button>
+          <button id="docSubmitBtn" type="submit">💾 Lưu vào kho</button>
+          <input id="docFileInput" type="file" style="display:none;" />
+        </form>
+
+        <div id="docSelectedFilePill" class="doc-file-pill">
+          <span id="docSelectedFileName">📄 Đã chọn tệp</span>
+          <button id="docClearFileBtn" type="button" class="ghost" style="padding:2px 8px; font-size:12px;">✕ Bỏ chọn</button>
+        </div>
+
+        <div id="docUploadProgressWrap" class="upload-progress-wrap">
+          <div class="upload-progress-head">
+            <span id="docUploadProgressText">Đang xử lý &amp; lưu tệp lên Realtime Database...</span>
+            <span id="docUploadProgressPct">0%</span>
+          </div>
+          <div class="upload-progress-track">
+            <div id="docUploadProgressBar" class="upload-progress-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-filter-bar">
+        <input id="docSearchInput" type="text" placeholder="🔍 Tìm theo tên tài liệu, tên tệp hoặc người đăng..." />
+        <select id="docFilterCategory">
+          <option value="ALL">Tất cả phân loại</option>
+          <option value="Tài liệu">Tài liệu</option>
+          <option value="Slide">Slide</option>
+          <option value="Bảng tính">Bảng tính</option>
+          <option value="Hình ảnh / Media">Hình ảnh / Media</option>
+          <option value="Tệp nén">Tệp nén (ZIP/RAR)</option>
+          <option value="Liên kết">Liên kết</option>
+        </select>
+      </div>
+
+      <div id="docList" class="doc-list"></div>
+    </section>
+
+    <!-- TAB 4: CHAT NHÓM -->
+    <section id="tab-chat" class="panel">
+      <div class="chat-box">
+        <div class="chat-header">
+          <div>
+            <strong style="font-size: 15px;">💬 Phòng chat nhóm trực tuyến</strong>
+            <span style="font-size: 12.5px; color: var(--muted); margin-left: 8px;">Nhấn Enter để gửi, Shift + Enter để xuống dòng</span>
+          </div>
+          <button id="clearChatBtn" type="button" class="danger small">🗑️ Xóa lịch sử chat</button>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+          <div class="chat-empty">Chưa có tin nhắn nào. Hãy gửi lời chào đầu tiên cho nhóm nhé! ✨</div>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <textarea id="chatInput" rows="1" placeholder="Nhập tin nhắn trao đổi cùng nhóm..." required></textarea>
+          <button type="submit">Gửi 🚀</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 5: NHẬT KÝ HOẠT ĐỘNG -->
+    <section id="tab-activity" class="panel">
+      <div class="activity-toolbar">
+        <div>
+          <strong style="font-size: 15px;">⚡ Nhật ký hoạt động nhóm</strong>
+          <span style="font-size: 12.5px; color: var(--muted); margin-left: 8px;">Tự động ghi nhận mọi thao tác bảng trắng, đầu việc, checklist, tải tệp &amp; minh chứng</span>
+        </div>
+        <button id="clearActivityBtn" type="button" class="danger small">🗑️ Xóa nhật ký</button>
+      </div>
+      <div id="activityFeed" class="activity-feed">
+        <p style="color: var(--muted); font-size: 13.5px;">Chưa có hoạt động nào được ghi nhận.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      push,
+      update,
+      remove,
+      onValue
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCu8dEIuBf4pm5fFbozc0qU6ujUT7NaCNc",
+      authDomain: "syncstudy-678c2.firebaseapp.com",
+      databaseURL: "https://syncstudy-678c2-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "syncstudy-678c2",
+      storageBucket: "syncstudy-678c2.firebasestorage.app",
+      messagingSenderId: "979622066699",
+      appId: "1:979622066699:web:c2a462ffec8f49d2e3650e",
+      measurementId: "G-G7PDZ6XDQH"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try {
+      getAnalytics(app);
+    } catch {
+      // Bỏ qua nếu môi trường không hỗ trợ Analytics
+    }
+    const db = getDatabase(app);
+
+    const MAX_FILE_SIZE_BYTES = 100 * 1024 * 1024; // < 100MB
+
+    const STATUS_LABELS = {
+      todo: "Chưa làm",
+      doing: "Đang làm",
+      review: "Chờ duyệt",
+      done: "Hoàn thành"
+    };
+
+    let currentRoom = "";
+    let currentUser = "Thành viên";
+    let unsubscribeRoom = null;
+    let selectedMemberFilter = "ALL";
+    let onlyUrgentFilter = false;
+    let pendingDocFile = null;
+
+    let roomData = {
+      tasks: {},
+      docs: {},
+      messages: {},
+      activities: {},
+      whiteboard: { image: "", notes: {} }
+    };
+
+    // --- FORMAT FILE SIZE & REALTIME DATABASE FILE ENCODER (< 100MB, NO BLAZE REQUIRED) ---
+    function formatFileSize(bytes) {
+      if (!bytes || bytes <= 0) return "";
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function readFileAsDataUrlWithProgress(file, onProgress) {
+      return new Promise((resolve, reject) => {
+        if (!file) {
+          reject(new Error("Không có tệp hợp lệ."));
+          return;
+        }
+        if (file.size >= MAX_FILE_SIZE_BYTES) {
+          reject(new Error("Kích thước tệp phải nhỏ hơn 100MB."));
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onprogress = (event) => {
+          if (event.lengthComputable && event.total > 0) {
+            const pct = Math.min(85, Math.round((event.loaded / event.total) * 85));
+            if (typeof onProgress === "function") onProgress(pct);
+          }
+        };
+        reader.onerror = () => {
+          reject(new Error("Không thể đọc tệp từ thiết bị."));
+        };
+        reader.onload = () => {
+          if (typeof onProgress === "function") onProgress(90);
+          resolve(reader.result);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function saveFileToRealtimeDb(dbRefPath, file, onProgress) {
+      const dataUrl = await readFileAsDataUrlWithProgress(file, onProgress);
+      await set(ref(db, dbRefPath), {
+        name: file.name,
+        url: dataUrl,
+        size: file.size,
+        mimeType: file.type || "application/octet-stream",
+        storageEngine: "rtdb",
+        by: currentUser,
+        createdAt: Date.now()
+      });
+      if (typeof onProgress === "function") onProgress(100);
+      return {
+        name: file.name,
+        url: dataUrl,
+        size: file.size
+      };
+    }
+
+    // --- TOAST & MODAL ---
+    const toastContainer = document.getElementById("toastContainer");
+    function showToast(message, type = "info") {
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      const icon = type === "success" ? "✅" : type === "warn" ? "⚠️" : type === "error" ? "❌" : "✨";
+      el.innerHTML = `<span>${icon}</span><span>${escapeHtml(message)}</span>`;
+      toastContainer.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        el.style.transition = "all 0.2s ease";
+        setTimeout(() => el.remove(), 220);
+      }, 3200);
+    }
+
+    const confirmModal = document.getElementById("confirmModal");
+    const confirmTitle = document.getElementById("confirmTitle");
+    const confirmDesc = document.getElementById("confirmDesc");
+    const confirmCancelBtn = document.getElementById("confirmCancelBtn");
+    const confirmOkBtn = document.getElementById("confirmOkBtn");
+    let pendingConfirmCallback = null;
+
+    function openConfirmModal(title, desc, onConfirm) {
+      confirmTitle.textContent = title;
+      confirmDesc.textContent = desc;
+      pendingConfirmCallback = onConfirm;
+      confirmModal.classList.add("open");
+    }
+
+    confirmCancelBtn.addEventListener("click", () => {
+      confirmModal.classList.remove("open");
+      pendingConfirmCallback = null;
+    });
+
+    confirmOkBtn.addEventListener("click", async () => {
+      const cb = pendingConfirmCallback;
+      confirmModal.classList.remove("open");
+      pendingConfirmCallback = null;
+      if (typeof cb === "function") await cb();
+    });
+
+    // --- LOBBY & ROOM ---
+    const lobbyScreen = document.getElementById("lobbyScreen");
+    const workspaceScreen = document.getElementById("workspaceScreen");
+    const userNameInput = document.getElementById("userNameInput");
+    const roomCodeInput = document.getElementById("roomCodeInput");
+    const randomCodeBtn = document.getElementById("randomCodeBtn");
+    const joinRoomBtn = document.getElementById("joinRoomBtn");
+    const createRoomBtn = document.getElementById("createRoomBtn");
+
+    const activeRoomBadge = document.getElementById("activeRoomBadge");
+    const activeUserLabel = document.getElementById("activeUserLabel");
+    const copyCodeBtn = document.getElementById("copyCodeBtn");
+    const leaveRoomBtn = document.getElementById("leaveRoomBtn");
+
+    userNameInput.value = localStorage.getItem("syncstudy_user") || "";
+    const savedRoom = localStorage.getItem("syncstudy_last_room");
+    if (savedRoom) roomCodeInput.value = savedRoom;
+
+    function normalizeCode(raw) {
+      return (raw || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    }
+
+    function generateRoomCode() {
+      const code = Math.floor(1000 + Math.random() * 9000);
+      return `SYNC-${code}`;
+    }
+
+    function getUserName() {
+      const name = (userNameInput.value || "").trim() || "Thành viên";
+      localStorage.setItem("syncstudy_user", name);
+      return name;
+    }
+
+    async function logActivity(text) {
+      if (!currentRoom) return;
+      const actRef = push(ref(db, `rooms/${currentRoom}/activities`));
+      await set(actRef, {
+        actor: currentUser,
+        text,
+        createdAt: Date.now()
+      });
+    }
+
+    async function enterRoom(code, isNewRoom = false) {
+      const cleanCode = normalizeCode(code);
+      if (!cleanCode) {
+        showToast("Vui lòng nhập mã phòng hợp lệ.", "warn");
+        return;
+      }
+
+      currentUser = getUserName();
+      currentRoom = cleanCode;
+      selectedMemberFilter = "ALL";
+      onlyUrgentFilter = false;
+      localStorage.setItem("syncstudy_last_room", currentRoom);
+
+      if (typeof unsubscribeRoom === "function") {
+        unsubscribeRoom();
+      }
+
+      const roomRef = ref(db, `rooms/${currentRoom}`);
+
+      if (isNewRoom) {
+        await set(ref(db, `rooms/${currentRoom}/meta`), {
+          createdBy: currentUser,
+          createdAt: Date.now()
+        });
+        await logActivity(`đã tạo phòng ${currentRoom}`);
+      }
+
+      activeRoomBadge.textContent = currentRoom;
+      activeUserLabel.textContent = `👤 ${currentUser}`;
+      lobbyScreen.style.display = "none";
+      workspaceScreen.style.display = "block";
+
+      unsubscribeRoom = onValue(roomRef, (snapshot) => {
+        const val = snapshot.val() || {};
+        roomData = {
+          tasks: val.tasks || {},
+          docs: val.docs || {},
+          messages: val.messages || {},
+          activities: val.activities || {},
+          whiteboard: {
+            image: (val.whiteboard && val.whiteboard.image) || "",
+            notes: (val.whiteboard && val.whiteboard.notes) || {}
+          }
+        };
+        renderOverviewAndAlerts();
+        renderMemberFilterChips();
+        renderWhiteboard(roomData.whiteboard);
+        renderKanban();
+        renderDocs();
+        renderChat();
+        renderActivities();
+      });
+    }
+
+    randomCodeBtn.addEventListener("click", () => {
+      roomCodeInput.value = generateRoomCode();
+    });
+
+    joinRoomBtn.addEventListener("click", () => {
+      enterRoom(roomCodeInput.value, false);
+    });
+
+    createRoomBtn.addEventListener("click", () => {
+      const newCode = normalizeCode(roomCodeInput.value) || generateRoomCode();
+      roomCodeInput.value = newCode;
+      enterRoom(newCode, true);
+    });
+
+    copyCodeBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(currentRoom);
+        showToast(`Đã sao chép mã phòng ${currentRoom}`, "success");
+      } catch {
+        showToast(`Mã phòng: ${currentRoom}`, "info");
+      }
+    });
+
+    leaveRoomBtn.addEventListener("click", () => {
+      if (typeof unsubscribeRoom === "function") unsubscribeRoom();
+      currentRoom = "";
+      roomData = { tasks: {}, docs: {}, messages: {}, activities: {}, whiteboard: { image: "", notes: {} } };
+      workspaceScreen.style.display = "none";
+      lobbyScreen.style.display = "flex";
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const targetTab = btn.dataset.tab;
+        document.getElementById(`tab-${targetTab}`).classList.add("active");
+        if (targetTab === "chat") {
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+      });
+    });
+
+    // --- HELPERS: AVATAR, DEADLINE, PROGRESS ---
+    const AVATAR_COLORS = [
+      "linear-gradient(135deg, #6366f1, #a855f7)",
+      "linear-gradient(135deg, #ec4899, #f43f5e)",
+      "linear-gradient(135deg, #06b6d4, #3b82f6)",
+      "linear-gradient(135deg, #10b981, #059669)",
+      "linear-gradient(135deg, #f59e0b, #ea580c)",
+      "linear-gradient(135deg, #8b5cf6, #ec4899)"
+    ];
+    function getAvatarColor(name) {
+      let hash = 0;
+      const s = String(name || "TV");
+      for (let i = 0; i < s.length; i++) {
+        hash = s.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+    }
+
+    function getInitials(name) {
+      const parts = String(name || "?").trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function getDeadlineInfo(deadlineStr, status) {
+      if (!deadlineStr) {
+        return { state: "none", label: "Chưa đặt hạn", shortLabel: "Không hạn" };
+      }
+      const due = new Date(deadlineStr).getTime();
+      if (Number.isNaN(due)) {
+        return { state: "none", label: "Chưa đặt hạn", shortLabel: "Không hạn" };
+      }
+      const formatted = new Date(due).toLocaleString("vi-VN", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      if (status === "done") {
+        return { state: "done", label: `Hạn: ${formatted}`, shortLabel: `✓ ${formatted}` };
+      }
+
+      const now = Date.now();
+      const diffMs = due - now;
+      const twentyFourHours = 24 * 60 * 60 * 1000;
+
+      if (diffMs < 0) {
+        return { state: "overdue", label: `Quá hạn (${formatted})`, shortLabel: `Quá hạn · ${formatted}` };
+      }
+      if (diffMs <= twentyFourHours) {
+        const hoursLeft = Math.max(1, Math.round(diffMs / (60 * 60 * 1000)));
+        return { state: "soon", label: `Còn ~${hoursLeft}h (${formatted})`, shortLabel: `Sắp trễ · ${formatted}` };
+      }
+      return { state: "normal", label: `Hạn: ${formatted}`, shortLabel: formatted };
+    }
+
+    function getChecklistStats(task) {
+      const items = Object.values((task && task.checklist) || {});
+      const total = items.length;
+      const done = items.filter((i) => Boolean(i.done)).length;
+      return { total, done, pct: total > 0 ? Math.round((done / total) * 100) : null };
+    }
+
+    function renderOverviewAndAlerts() {
+      const tasks = Object.values(roomData.tasks || {});
+      const totalTasks = tasks.length;
+
+      let totalCheckItems = 0;
+      let doneCheckItems = 0;
+      let weightedSum = 0;
+
+      const statusWeight = { todo: 0, doing: 0.35, review: 0.75, done: 1 };
+      const overdueList = [];
+      const soonList = [];
+
+      tasks.forEach((t) => {
+        const st = t.status || "todo";
+        const chk = getChecklistStats(t);
+        totalCheckItems += chk.total;
+        doneCheckItems += chk.done;
+
+        let taskProgress = statusWeight[st] ?? 0;
+        if (chk.total > 0 && st !== "done") {
+          taskProgress = (taskProgress * 0.4) + ((chk.done / chk.total) * 0.6);
+        }
+        weightedSum += taskProgress;
+
+        const dl = getDeadlineInfo(t.deadline, st);
+        if (dl.state === "overdue") overdueList.push({ ...t, dl });
+        else if (dl.state === "soon") soonList.push({ ...t, dl });
+      });
+
+      const overallPct = totalTasks > 0 ? Math.round((weightedSum / totalTasks) * 100) : 0;
+      document.getElementById("overallProgressPct").textContent = `${overallPct}%`;
+      document.getElementById("overallProgressBar").style.width = `${overallPct}%`;
+
+      const doneCount = tasks.filter((t) => t.status === "done").length;
+      document.getElementById("kpiTotal").textContent = `📌 ${totalTasks} đầu việc`;
+      document.getElementById("kpiDone").textContent = `✅ ${doneCount} hoàn thành`;
+      document.getElementById("kpiChecklist").textContent = `☑️ Checklist: ${doneCheckItems}/${totalCheckItems}`;
+      document.getElementById("taskCountBadge").textContent = `(${totalTasks})`;
+
+      const alertPanel = document.getElementById("deadlineAlertPanel");
+      alertPanel.innerHTML = "";
+
+      if (overdueList.length > 0) {
+        const names = overdueList.slice(0, 3).map((x) => `${x.title} (${x.assignee || "Nhóm"})`).join(", ");
+        const extra = overdueList.length > 3 ? ` và +${overdueList.length - 3} việc khác` : "";
+        const div = document.createElement("div");
+        div.className = "alert-box overdue";
+        div.innerHTML = `<span>🚨</span><div><strong>${overdueList.length} đầu việc đã quá hạn:</strong> ${escapeHtml(names + extra)}</div>`;
+        alertPanel.appendChild(div);
+      }
+
+      if (soonList.length > 0) {
+        const names = soonList.slice(0, 3).map((x) => `${x.title} (${x.assignee || "Nhóm"})`).join(", ");
+        const extra = soonList.length > 3 ? ` và +${soonList.length - 3} việc khác` : "";
+        const div = document.createElement("div");
+        div.className = "alert-box due-soon";
+        div.innerHTML = `<span>⏰</span><div><strong>${soonList.length} đầu việc sắp trễ (&lt;24h):</strong> ${escapeHtml(names + extra)}</div>`;
+        alertPanel.appendChild(div);
+      }
+
+      if (overdueList.length === 0 && soonList.length === 0) {
+        const div = document.createElement("div");
+        div.className = "alert-box healthy";
+        div.innerHTML = `<span>🌈</span><span>Tuyệt vời! Không có đầu việc nào quá hạn hoặc sắp trễ trong 24 giờ tới.</span>`;
+        alertPanel.appendChild(div);
+      }
+    }
+
+    // --- 1. BẢNG TRẮNG + STICKY NOTES ĐA MÀU ---
+    const canvas = document.getElementById("wbCanvas");
+    const ctx = canvas.getContext("2d");
+    const penColor = document.getElementById("penColor");
+    const penSize = document.getElementById("penSize");
+    const eraserBtn = document.getElementById("eraserBtn");
+    const addStickyBtn = document.getElementById("addStickyBtn");
+    const clearBoardBtn = document.getElementById("clearBoardBtn");
+    const stickyLayer = document.getElementById("stickyLayer");
+
+    let isDrawing = false;
+    let isEraser = false;
+
+    eraserBtn.addEventListener("click", () => {
+      isEraser = !isEraser;
+      eraserBtn.textContent = `🧽 Tẩy: ${isEraser ? "Bật" : "Tắt"}`;
+      eraserBtn.classList.toggle("active-chip", isEraser);
+    });
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (!currentRoom) return;
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      const pos = getCanvasPos(e);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = Number(penSize.value) * (isEraser ? 4 : 1);
+      ctx.strokeStyle = isEraser ? "#ffffff" : penColor.value;
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    async function finishStroke() {
+      if (!isDrawing || !currentRoom) return;
+      isDrawing = false;
+      ctx.closePath();
+      const dataUrl = canvas.toDataURL("image/png");
+      await set(ref(db, `rooms/${currentRoom}/whiteboard/image`), dataUrl);
+    }
+
+    canvas.addEventListener("pointerup", finishStroke);
+    canvas.addEventListener("pointerleave", finishStroke);
+
+    addStickyBtn.addEventListener("click", async () => {
+      if (!currentRoom) return;
+      const themes = ["yellow", "pink", "cyan"];
+      const theme = themes[Math.floor(Math.random() * themes.length)];
+      const notesRef = ref(db, `rooms/${currentRoom}/whiteboard/notes`);
+      const newNoteRef = push(notesRef);
+      await set(newNoteRef, {
+        text: "Ý tưởng mới...",
+        x: 35 + Math.floor(Math.random() * 160),
+        y: 35 + Math.floor(Math.random() * 130),
+        theme,
+        author: currentUser
+      });
+      await logActivity("đã thêm Sticky Note trên bảng trắng");
+    });
+
+    clearBoardBtn.addEventListener("click", () => {
+      if (!currentRoom) return;
+      openConfirmModal(
+        "Xóa bảng trắng",
+        "Xóa toàn bộ nét vẽ và sticky note của phòng này?",
+        async () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          await set(ref(db, `rooms/${currentRoom}/whiteboard`), { image: "", notes: {} });
+          await logActivity("đã xóa bảng trắng");
+          showToast("Đã xóa bảng trắng", "info");
+        }
+      );
+    });
+
+    function renderWhiteboard(wbState) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (wbState && wbState.image) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        };
+        img.src = wbState.image;
+      }
+
+      stickyLayer.innerHTML = "";
+      const notes = (wbState && wbState.notes) || {};
+
+      Object.entries(notes).forEach(([noteId, note]) => {
+        const card = document.createElement("div");
+        const themeClass = note.theme === "pink" ? " pink" : note.theme === "cyan" ? " cyan" : "";
+        card.className = `sticky-note${themeClass}`;
+        card.style.left = `${note.x || 20}px`;
+        card.style.top = `${note.y || 20}px`;
+
+        const header = document.createElement("div");
+        header.className = "sticky-header";
+        header.innerHTML = `<span>📌 ${escapeHtml(note.author || "Nhóm")}</span>`;
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "sticky-del";
+        delBtn.type = "button";
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", () => {
+          remove(ref(db, `rooms/${currentRoom}/whiteboard/notes/${noteId}`));
+        });
+        header.appendChild(delBtn);
+
+        const textarea = document.createElement("textarea");
+        textarea.className = "sticky-text";
+        textarea.value = note.text || "";
+        textarea.addEventListener("change", () => {
+          update(ref(db, `rooms/${currentRoom}/whiteboard/notes/${noteId}`), {
+            text: textarea.value
+          });
+        });
+
+        header.addEventListener("pointerdown", (e) => {
+          if (e.target === delBtn) return;
+          e.preventDefault();
+          const stageRect = document.getElementById("wbStage").getBoundingClientRect();
+          const offsetX = e.clientX - card.getBoundingClientRect().left;
+          const offsetY = e.clientY - card.getBoundingClientRect().top;
+
+          function onMove(moveEvent) {
+            const nx = Math.max(0, Math.min(stageRect.width - card.offsetWidth, moveEvent.clientX - stageRect.left - offsetX));
+            const ny = Math.max(0, Math.min(stageRect.height - card.offsetHeight, moveEvent.clientY - stageRect.top - offsetY));
+            card.style.left = `${nx}px`;
+            card.style.top = `${ny}px`;
+          }
+
+          async function onUp() {
+            window.removeEventListener("pointermove", onMove);
+            window.removeEventListener("pointerup", onUp);
+            await update(ref(db, `rooms/${currentRoom}/whiteboard/notes/${noteId}`), {
+              x: parseFloat(card.style.left) || 0,
+              y: parseFloat(card.style.top) || 0
+            });
+          }
+
+          window.addEventListener("pointermove", onMove);
+          window.addEventListener("pointerup", onUp);
+        });
+
+        card.appendChild(header);
+        card.appendChild(textarea);
+        stickyLayer.appendChild(card);
+      });
+    }
+
+    // --- 2. CHIA ĐẦU VIỆC (KANBAN, CHECKLIST, MINH CHỨNG < 100MB QUA RTDB) ---
+    const memberFilterChips = document.getElementById("memberFilterChips");
+    const filterUrgentBtn = document.getElementById("filterUrgentBtn");
+    const taskSearchInput = document.getElementById("taskSearchInput");
+
+    function renderMemberFilterChips() {
+      const tasks = Object.values(roomData.tasks || {});
+      const memberCounts = {};
+      tasks.forEach((t) => {
+        const m = (t.assignee || "Chưa gán").trim();
+        memberCounts[m] = (memberCounts[m] || 0) + 1;
+      });
+
+      const members = Object.keys(memberCounts).sort((a, b) => a.localeCompare(b, "vi"));
+      memberFilterChips.innerHTML = `<span style="font-size: 12px; font-weight: 800; color: var(--muted); margin-right: 4px;">Thành viên:</span>`;
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = `member-chip${selectedMemberFilter === "ALL" ? " active" : ""}`;
+      allBtn.textContent = `Tất cả (${tasks.length})`;
+      allBtn.addEventListener("click", () => {
+        selectedMemberFilter = "ALL";
+        renderMemberFilterChips();
+        renderKanban();
+      });
+      memberFilterChips.appendChild(allBtn);
+
+      members.forEach((m) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `member-chip${selectedMemberFilter === m ? " active" : ""}`;
+        btn.textContent = `${m} (${memberCounts[m]})`;
+        btn.addEventListener("click", () => {
+          selectedMemberFilter = selectedMemberFilter === m ? "ALL" : m;
+          renderMemberFilterChips();
+          renderKanban();
+        });
+        memberFilterChips.appendChild(btn);
+      });
+    }
+
+    filterUrgentBtn.addEventListener("click", () => {
+      onlyUrgentFilter = !onlyUrgentFilter;
+      filterUrgentBtn.classList.toggle("active-chip", onlyUrgentFilter);
+      renderKanban();
+    });
+
+    taskSearchInput.addEventListener("input", renderKanban);
+
+    const taskForm = document.getElementById("taskForm");
+    const taskTitleInput = document.getElementById("taskTitleInput");
+    const taskAssigneeInput = document.getElementById("taskAssigneeInput");
+    const taskDeadlineInput = document.getElementById("taskDeadlineInput");
+    const taskStatusInput = document.getElementById("taskStatusInput");
+
+    taskForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentRoom) return;
+      const title = taskTitleInput.value.trim();
+      if (!title) return;
+
+      const assignee = taskAssigneeInput.value.trim() || currentUser;
+      const deadline = taskDeadlineInput.value || "";
+      const status = taskStatusInput.value;
+
+      const newTaskRef = push(ref(db, `rooms/${currentRoom}/tasks`));
+      await set(newTaskRef, {
+        title,
+        assignee,
+        deadline,
+        status,
+        checklist: {},
+        attachments: {},
+        createdAt: Date.now()
+      });
+
+      await logActivity(`đã thêm đầu việc "${title}" cho ${assignee} (${STATUS_LABELS[status]})`);
+      showToast("Đã thêm đầu việc mới", "success");
+
+      taskTitleInput.value = "";
+      taskAssigneeInput.value = "";
+      taskDeadlineInput.value = "";
+    });
+
+    document.querySelectorAll(".kanban-col").forEach((col) => {
+      col.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        col.classList.add("drag-over");
+      });
+      col.addEventListener("dragleave", () => {
+        col.classList.remove("drag-over");
+      });
+      col.addEventListener("drop", async (e) => {
+        e.preventDefault();
+        col.classList.remove("drag-over");
+        const taskId = e.dataTransfer.getData("text/plain");
+        const targetStatus = col.dataset.status;
+        if (taskId && targetStatus && currentRoom) {
+          const prevTask = (roomData.tasks && roomData.tasks[taskId]) || {};
+          if (prevTask.status !== targetStatus) {
+            await update(ref(db, `rooms/${currentRoom}/tasks/${taskId}`), {
+              status: targetStatus
+            });
+            await logActivity(`đã chuyển "${prevTask.title || "đầu việc"}" sang ${STATUS_LABELS[targetStatus]}`);
+          }
+        }
+      });
+    });
+
+    function renderKanban() {
+      const statuses = ["todo", "doing", "review", "done"];
+      statuses.forEach((s) => {
+        document.getElementById(`col-${s}`).innerHTML = "";
+        document.getElementById(`count-${s}`).textContent = "0";
+      });
+
+      const counts = { todo: 0, doing: 0, review: 0, done: 0 };
+      const searchKey = (taskSearchInput.value || "").trim().toLowerCase();
+      const tasks = Object.entries(roomData.tasks || {});
+
+      tasks.forEach(([taskId, task]) => {
+        const status = statuses.includes(task.status) ? task.status : "todo";
+        const assigneeName = (task.assignee || "Chưa gán").trim();
+        const dlInfo = getDeadlineInfo(task.deadline, status);
+
+        if (selectedMemberFilter !== "ALL" && assigneeName !== selectedMemberFilter) return;
+        if (onlyUrgentFilter && dlInfo.state !== "overdue" && dlInfo.state !== "soon") return;
+
+        if (searchKey) {
+          const checkTexts = Object.values(task.checklist || {}).map((c) => c.text || "").join(" ");
+          const attTexts = Object.values(task.attachments || {}).map((a) => `${a.name || ""} ${a.url || ""}`).join(" ");
+          const hay = `${task.title || ""} ${assigneeName} ${checkTexts} ${attTexts}`.toLowerCase();
+          if (!hay.includes(searchKey)) return;
+        }
+
+        counts[status] += 1;
+
+        const card = document.createElement("div");
+        let cardClass = "task-card";
+        if (status === "done") cardClass += " is-done";
+        else if (dlInfo.state === "overdue") cardClass += " is-overdue";
+        else if (dlInfo.state === "soon") cardClass += " is-due-soon";
+        card.className = cardClass;
+
+        // Top row: Status badge + Deadline badge
+        const topRow = document.createElement("div");
+        topRow.className = "task-top-row";
+        const dlBadgeClass = status === "done" ? "done-tag" : dlInfo.state;
+        topRow.innerHTML = `
+          <span class="status-badge ${status}">${STATUS_LABELS[status]}</span>
+          <span class="deadline-badge ${dlBadgeClass}">${escapeHtml(dlInfo.shortLabel)}</span>
+        `;
+        card.appendChild(topRow);
+
+        // Draggable Task Title
+        const titleEl = document.createElement("div");
+        titleEl.className = "task-title";
+        titleEl.draggable = true;
+        titleEl.title = "Kéo thẻ để chuyển cột trạng thái";
+        titleEl.textContent = task.title || "Đầu việc";
+        titleEl.addEventListener("dragstart", (e) => {
+          e.dataTransfer.setData("text/plain", taskId);
+        });
+        card.appendChild(titleEl);
+
+        // Assignee & Inline Deadline Editor
+        const assigneeRow = document.createElement("div");
+        assigneeRow.className = "assignee-row";
+
+        const assigneePill = document.createElement("span");
+        assigneePill.className = "assignee-pill";
+        assigneePill.innerHTML = `
+          <span class="avatar-sm" style="background:${getAvatarColor(assigneeName)}">${escapeHtml(getInitials(assigneeName))}</span>
+          <span>${escapeHtml(assigneeName)}</span>
+        `;
+
+        const dlInput = document.createElement("input");
+        dlInput.type = "datetime-local";
+        dlInput.className = "deadline-edit-input";
+        dlInput.title = "Đổi hạn chót";
+        dlInput.value = task.deadline || "";
+        dlInput.addEventListener("change", async () => {
+          await update(ref(db, `rooms/${currentRoom}/tasks/${taskId}`), {
+            deadline: dlInput.value || ""
+          });
+          await logActivity(`đã cập nhật hạn chót cho "${task.title}"`);
+          showToast("Đã cập nhật hạn chót", "success");
+        });
+
+        assigneeRow.appendChild(assigneePill);
+        assigneeRow.appendChild(dlInput);
+        card.appendChild(assigneeRow);
+
+        // Checklist Box
+        const chkStats = getChecklistStats(task);
+        const chkBox = document.createElement("div");
+        chkBox.className = "task-sub-box";
+
+        const chkHeader = document.createElement("div");
+        chkHeader.className = "sub-header";
+        chkHeader.innerHTML = `<span>☑️ Việc nhỏ (${chkStats.done}/${chkStats.total})</span><span>${chkStats.pct !== null ? chkStats.pct + "%" : ""}</span>`;
+        chkBox.appendChild(chkHeader);
+
+        if (chkStats.total > 0) {
+          const bar = document.createElement("div");
+          bar.className = "mini-bar";
+          bar.innerHTML = `<div class="mini-bar-fill" style="width:${chkStats.pct}%"></div>`;
+          chkBox.appendChild(bar);
+        }
+
+        const chkListEl = document.createElement("div");
+        chkListEl.className = "checklist-items";
+        Object.entries(task.checklist || {}).forEach(([cid, item]) => {
+          const row = document.createElement("div");
+          row.className = `check-row${item.done ? " completed" : ""}`;
+
+          const lbl = document.createElement("label");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = Boolean(item.done);
+          cb.addEventListener("change", async () => {
+            await update(ref(db, `rooms/${currentRoom}/tasks/${taskId}/checklist/${cid}`), {
+              done: cb.checked
+            });
+            await logActivity(`${cb.checked ? "hoàn thành" : "bỏ chọn"} việc nhỏ "${item.text}" trong "${task.title}"`);
+          });
+
+          const span = document.createElement("span");
+          span.textContent = item.text || "";
+
+          lbl.appendChild(cb);
+          lbl.appendChild(span);
+
+          const remBtn = document.createElement("button");
+          remBtn.type = "button";
+          remBtn.className = "ghost";
+          remBtn.style.padding = "0 4px";
+          remBtn.style.fontSize = "12px";
+          remBtn.textContent = "×";
+          remBtn.title = "Xóa việc nhỏ";
+          remBtn.addEventListener("click", async () => {
+            await remove(ref(db, `rooms/${currentRoom}/tasks/${taskId}/checklist/${cid}`));
+          });
+
+          row.appendChild(lbl);
+          row.appendChild(remBtn);
+          chkListEl.appendChild(row);
+        });
+        chkBox.appendChild(chkListEl);
+
+        const addChkRow = document.createElement("div");
+        addChkRow.className = "inline-add-row";
+        const chkInput = document.createElement("input");
+        chkInput.type = "text";
+        chkInput.placeholder = "+ Thêm việc nhỏ...";
+        const chkAddBtn = document.createElement("button");
+        chkAddBtn.type = "button";
+        chkAddBtn.className = "secondary small";
+        chkAddBtn.style.padding = "4px 8px";
+        chkAddBtn.textContent = "Thêm";
+
+        const submitChecklistItem = async () => {
+          const txt = chkInput.value.trim();
+          if (!txt) return;
+          const newCidRef = push(ref(db, `rooms/${currentRoom}/tasks/${taskId}/checklist`));
+          await set(newCidRef, { text: txt, done: false });
+          await logActivity(`đã thêm việc nhỏ "${txt}" vào "${task.title}"`);
+          chkInput.value = "";
+        };
+
+        chkAddBtn.addEventListener("click", submitChecklistItem);
+        chkInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            submitChecklistItem();
+          }
+        });
+
+        addChkRow.appendChild(chkInput);
+        addChkRow.appendChild(chkAddBtn);
+        chkBox.appendChild(addChkRow);
+        card.appendChild(chkBox);
+
+        // Attachments Box (Link hoặc File minh chứng < 100MB qua Realtime Database)
+        const attBox = document.createElement("div");
+        attBox.className = "task-sub-box";
+
+        const attEntries = Object.entries(task.attachments || {});
+        const attHeader = document.createElement("div");
+        attHeader.className = "sub-header";
+        attHeader.innerHTML = `<span>📎 Minh chứng (${attEntries.length})</span><span style="font-weight:600;color:var(--muted);">&lt; 100MB · RTDB</span>`;
+        attBox.appendChild(attHeader);
+
+        const attListEl = document.createElement("div");
+        attListEl.className = "attach-list";
+        attEntries.forEach(([aid, att]) => {
+          const item = document.createElement("div");
+          item.className = "attach-item";
+
+          const href = safeHref(att.url);
+          const link = document.createElement("a");
+          link.className = "attach-link";
+          link.href = href;
+          link.rel = "noopener noreferrer";
+          if (att.type === "file") {
+            link.download = att.name || "minh-chung";
+            link.textContent = `📄 ${att.name}`;
+          } else {
+            link.target = "_blank";
+            link.textContent = `🔗 ${att.name || att.url}`;
+          }
+          link.title = att.name || att.url;
+          item.appendChild(link);
+
+          if (att.size) {
+            const sizeBadge = document.createElement("span");
+            sizeBadge.className = "attach-size";
+            sizeBadge.textContent = formatFileSize(att.size);
+            item.appendChild(sizeBadge);
+          }
+
+          const delAttBtn = document.createElement("button");
+          delAttBtn.type = "button";
+          delAttBtn.className = "ghost";
+          delAttBtn.style.padding = "0 4px";
+          delAttBtn.style.fontSize = "12px";
+          delAttBtn.textContent = "×";
+          delAttBtn.addEventListener("click", async () => {
+            await remove(ref(db, `rooms/${currentRoom}/tasks/${taskId}/attachments/${aid}`));
+          });
+
+          item.appendChild(delAttBtn);
+          attListEl.appendChild(item);
+        });
+        attBox.appendChild(attListEl);
+
+        const linkInput = document.createElement("input");
+        linkInput.type = "text";
+        linkInput.placeholder = "Dán link minh chứng (Drive, Docs, ảnh...)";
+        linkInput.style.padding = "4px 8px";
+        linkInput.style.fontSize = "11.5px";
+
+        const fileProgressText = document.createElement("div");
+        fileProgressText.style.fontSize = "11px";
+        fileProgressText.style.fontWeight = "700";
+        fileProgressText.style.color = "var(--primary)";
+        fileProgressText.style.marginTop = "4px";
+        fileProgressText.style.display = "none";
+
+        const fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.style.display = "none";
+        fileInput.addEventListener("change", async () => {
+          const file = fileInput.files && fileInput.files[0];
+          if (!file) return;
+          if (file.size >= MAX_FILE_SIZE_BYTES) {
+            showToast("File vượt quá 100MB. Vui lòng chọn tệp nhỏ hơn 100MB.", "warn");
+            fileInput.value = "";
+            return;
+          }
+
+          pickFileBtn.disabled = true;
+          fileProgressText.style.display = "block";
+          fileProgressText.textContent = `Đang lưu tệp: 0% (${formatFileSize(file.size)})`;
+
+          try {
+            const newAidRef = push(ref(db, `rooms/${currentRoom}/tasks/${taskId}/attachments`));
+            const saved = await saveFileToRealtimeDb(
+              `rooms/${currentRoom}/tasks/${taskId}/attachments/${newAidRef.key}`,
+              file,
+              (pct) => {
+                fileProgressText.textContent = `Đang lưu tệp: ${pct}% (${formatFileSize(file.size)})`;
+              }
+            );
+            await update(ref(db, `rooms/${currentRoom}/tasks/${taskId}/attachments/${newAidRef.key}`), {
+              type: "file"
+            });
+            await logActivity(`đã đính kèm file minh chứng "${saved.name}" (${formatFileSize(saved.size)}) vào "${task.title}"`);
+            showToast(`Đã lưu minh chứng ${saved.name}`, "success");
+          } catch (err) {
+            showToast(`Lưu file thất bại: ${err.message || "Lỗi đọc/ghi dữ liệu"}`, "error");
+          } finally {
+            pickFileBtn.disabled = false;
+            fileProgressText.style.display = "none";
+            fileInput.value = "";
+          }
+        });
+
+        const addLinkBtn = document.createElement("button");
+        addLinkBtn.type = "button";
+        addLinkBtn.className = "secondary small";
+        addLinkBtn.style.padding = "4px 8px";
+        addLinkBtn.textContent = "+ Link";
+        addLinkBtn.addEventListener("click", async () => {
+          const rawUrl = linkInput.value.trim();
+          if (!rawUrl) return;
+          const newAidRef = push(ref(db, `rooms/${currentRoom}/tasks/${taskId}/attachments`));
+          await set(newAidRef, {
+            name: rawUrl,
+            url: rawUrl,
+            type: "link",
+            by: currentUser
+          });
+          await logActivity(`đã thêm link minh chứng vào "${task.title}"`);
+          linkInput.value = "";
+          showToast("Đã thêm link minh chứng", "success");
+        });
+
+        const pickFileBtn = document.createElement("button");
+        pickFileBtn.type = "button";
+        pickFileBtn.className = "secondary small";
+        pickFileBtn.style.padding = "4px 8px";
+        pickFileBtn.textContent = "+ Tệp (<100MB)";
+        pickFileBtn.addEventListener("click", () => fileInput.click());
+
+        const attActions = document.createElement("div");
+        attActions.className = "attach-actions";
+        attActions.appendChild(linkInput);
+        attActions.appendChild(addLinkBtn);
+        attActions.appendChild(pickFileBtn);
+        attActions.appendChild(fileInput);
+        attBox.appendChild(attActions);
+        attBox.appendChild(fileProgressText);
+        card.appendChild(attBox);
+
+        // Status Select & Delete Task
+        const controls = document.createElement("div");
+        controls.className = "task-controls";
+
+        const select = document.createElement("select");
+        ["todo", "doing", "review", "done"].forEach((val) => {
+          const opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = STATUS_LABELS[val];
+          if (val === status) opt.selected = true;
+          select.appendChild(opt);
+        });
+        select.addEventListener("change", async () => {
+          await update(ref(db, `rooms/${currentRoom}/tasks/${taskId}`), { status: select.value });
+          await logActivity(`đã đổi trạng thái "${task.title}" thành ${STATUS_LABELS[select.value]}`);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger small";
+        delBtn.textContent = "Xóa";
+        delBtn.addEventListener("click", () => {
+          openConfirmModal(
+            "Xóa đầu việc",
+            `Bạn có chắc chắn muốn xóa "${task.title}"?`,
+            async () => {
+              await remove(ref(db, `rooms/${currentRoom}/tasks/${taskId}`));
+              await logActivity(`đã xóa đầu việc "${task.title}"`);
+              showToast("Đã xóa đầu việc", "info");
+            }
+          );
+        });
+
+        controls.appendChild(select);
+        controls.appendChild(delBtn);
+        card.appendChild(controls);
+
+        document.getElementById(`col-${status}`).appendChild(card);
+      });
+
+      statuses.forEach((s) => {
+        document.getElementById(`count-${s}`).textContent = String(counts[s]);
+      });
+    }
+
+    // --- 3. KHO LƯU TRỮ (TẢI FILE < 100MB QUA REALTIME DATABASE & LINK) ---
+    const docForm = document.getElementById("docForm");
+    const docTitleInput = document.getElementById("docTitleInput");
+    const docCategoryInput = document.getElementById("docCategoryInput");
+    const docUrlInput = document.getElementById("docUrlInput");
+    const docPickFileBtn = document.getElementById("docPickFileBtn");
+    const docFileInput = document.getElementById("docFileInput");
+    const docSubmitBtn = document.getElementById("docSubmitBtn");
+    const docSelectedFilePill = document.getElementById("docSelectedFilePill");
+    const docSelectedFileName = document.getElementById("docSelectedFileName");
+    const docClearFileBtn = document.getElementById("docClearFileBtn");
+    const docUploadProgressWrap = document.getElementById("docUploadProgressWrap");
+    const docUploadProgressText = document.getElementById("docUploadProgressText");
+    const docUploadProgressPct = document.getElementById("docUploadProgressPct");
+    const docUploadProgressBar = document.getElementById("docUploadProgressBar");
+
+    const docSearchInput = document.getElementById("docSearchInput");
+    const docFilterCategory = document.getElementById("docFilterCategory");
+    const docList = document.getElementById("docList");
+    const docCountBadge = document.getElementById("docCountBadge");
+
+    function clearSelectedDocFile() {
+      pendingDocFile = null;
+      docFileInput.value = "";
+      docSelectedFilePill.classList.remove("active");
+      docUrlInput.disabled = false;
+      docUrlInput.placeholder = "Dán link Drive / Docs hoặc chọn tệp bên cạnh...";
+    }
+
+    docPickFileBtn.addEventListener("click", () => {
+      docFileInput.click();
+    });
+
+    docFileInput.addEventListener("change", () => {
+      const file = docFileInput.files && docFileInput.files[0];
+      if (!file) return;
+      if (file.size >= MAX_FILE_SIZE_BYTES) {
+        showToast("Tệp vượt quá 100MB. Vui lòng chọn tệp nhỏ hơn 100MB.", "warn");
+        clearSelectedDocFile();
+        return;
+      }
+
+      pendingDocFile = file;
+      docSelectedFileName.textContent = `📄 ${file.name} (${formatFileSize(file.size)})`;
+      docSelectedFilePill.classList.add("active");
+      docUrlInput.value = "";
+      docUrlInput.disabled = true;
+      docUrlInput.placeholder = "Sẽ lưu trực tiếp tệp đã chọn vào Realtime Database";
+
+      if (!docTitleInput.value.trim()) {
+        docTitleInput.value = file.name.replace(/\.[^/.]+$/, "");
+      }
+    });
+
+    docClearFileBtn.addEventListener("click", clearSelectedDocFile);
+
+    docForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentRoom) return;
+
+      const rawUrl = docUrlInput.value.trim();
+      const rawTitle = docTitleInput.value.trim();
+
+      if (!pendingDocFile && !rawUrl) {
+        showToast("Vui lòng chọn tệp (<100MB) hoặc nhập link tài liệu.", "warn");
+        return;
+      }
+
+      const title = rawTitle || (pendingDocFile ? pendingDocFile.name : rawUrl);
+
+      if (pendingDocFile) {
+        docSubmitBtn.disabled = true;
+        docPickFileBtn.disabled = true;
+        docUploadProgressWrap.classList.add("active");
+        docUploadProgressText.textContent = `Đang lưu "${pendingDocFile.name}" (${formatFileSize(pendingDocFile.size)}) vào Realtime Database...`;
+        docUploadProgressPct.textContent = "0%";
+        docUploadProgressBar.style.width = "0%";
+
+        try {
+          const newDocRef = push(ref(db, `rooms/${currentRoom}/docs`));
+          const saved = await saveFileToRealtimeDb(
+            `rooms/${currentRoom}/docs/${newDocRef.key}`,
+            pendingDocFile,
+            (pct) => {
+              docUploadProgressPct.textContent = `${pct}%`;
+              docUploadProgressBar.style.width = `${pct}%`;
+            }
+          );
+
+          await update(ref(db, `rooms/${currentRoom}/docs/${newDocRef.key}`), {
+            title,
+            category: docCategoryInput.value,
+            fileName: saved.name,
+            fileSize: saved.size,
+            sourceType: "file",
+            author: currentUser,
+            createdAt: Date.now()
+          });
+
+          await logActivity(`đã tải tệp "${saved.name}" (${formatFileSize(saved.size)}) lên Kho lưu trữ`);
+          showToast(`Đã lưu "${saved.name}" vào Kho lưu trữ`, "success");
+          docTitleInput.value = "";
+          clearSelectedDocFile();
+        } catch (err) {
+          showToast(`Không thể lưu tệp: ${err.message || "Kiểm tra giới hạn Realtime Database"}`, "error");
+        } finally {
+          docSubmitBtn.disabled = false;
+          docPickFileBtn.disabled = false;
+          docUploadProgressWrap.classList.remove("active");
+        }
+        return;
+      }
+
+      const newDocRef = push(ref(db, `rooms/${currentRoom}/docs`));
+      await set(newDocRef, {
+        title,
+        category: docCategoryInput.value,
+        url: rawUrl,
+        sourceType: "link",
+        author: currentUser,
+        createdAt: Date.now()
+      });
+
+      await logActivity(`đã lưu liên kết "${title}" vào Kho lưu trữ`);
+      showToast("Đã lưu vào Kho lưu trữ", "success");
+      docTitleInput.value = "";
+      docUrlInput.value = "";
+    });
+
+    docSearchInput.addEventListener("input", renderDocs);
+    docFilterCategory.addEventListener("change", renderDocs);
+
+    function safeHref(rawUrl) {
+      const trimmed = (rawUrl || "").trim();
+      if (/^(https?:\/\/|data:)/i.test(trimmed)) return trimmed;
+      if (/^[\w.-]+\.[a-z]{2,}/i.test(trimmed)) return `https://${trimmed}`;
+      return "#";
+    }
+
+    function renderDocs() {
+      const keyword = (docSearchInput.value || "").trim().toLowerCase();
+      const catFilter = docFilterCategory.value;
+      const entries = Object.entries(roomData.docs || {}).sort(
+        (a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0)
+      );
+
+      docCountBadge.textContent = `(${entries.length})`;
+
+      const filtered = entries.filter(([, doc]) => {
+        const matchCat = catFilter === "ALL" || doc.category === catFilter;
+        const text = `${doc.title || ""} ${doc.fileName || ""} ${doc.author || ""} ${doc.url || ""}`.toLowerCase();
+        const matchKey = !keyword || text.includes(keyword);
+        return matchCat && matchKey;
+      });
+
+      docList.innerHTML = "";
+      if (filtered.length === 0) {
+        docList.innerHTML = `<p style="color: var(--muted); font-size: 14px;">Chưa có tài liệu hoặc tệp tin nào trong Kho lưu trữ.</p>`;
+        return;
+      }
+
+      filtered.forEach(([docId, doc]) => {
+        const item = document.createElement("div");
+        item.className = "doc-item";
+
+        const isFile = doc.sourceType === "file" || String(doc.url || "").startsWith("data:");
+        const href = safeHref(doc.url);
+        const displayLabel = isFile ? (doc.fileName || doc.title || "Tệp đính kèm") : (doc.url || "");
+        const sizeLabel = doc.fileSize ? ` · ${formatFileSize(doc.fileSize)}` : "";
+
+        const linkHtml = href !== "#"
+          ? `<a class="doc-link" href="${escapeAttr(href)}" ${isFile ? `download="${escapeAttr(doc.fileName || doc.title || "file")}"` : `target="_blank" rel="noopener noreferrer"`}>${isFile ? "📥 Tải tệp xuống: " : "🔗 "}${escapeHtml(displayLabel)}</a>`
+          : `<span style="font-size: 13px; color: var(--muted);">${escapeHtml(displayLabel)}</span>`;
+
+        item.innerHTML = `
+          <div style="flex:1; min-width: 220px;">
+            <div>
+              <span class="doc-tag">${escapeHtml(doc.category || "Tài liệu")}</span>
+              ${isFile ? `<span class="doc-tag file-badge">Tệp RTDB${escapeHtml(sizeLabel)}</span>` : ""}
+              <strong>${escapeHtml(doc.title)}</strong>
+            </div>
+            <div style="margin-top: 5px;">${linkHtml}</div>
+            <div style="font-size: 12px; color: var(--muted); margin-top: 3px;">Đăng bởi: ${escapeHtml(doc.author || "Nhóm")} · ${escapeHtml(formatFullTime(doc.createdAt))}</div>
+          </div>
+        `;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger small";
+        delBtn.textContent = "Xóa";
+        delBtn.addEventListener("click", () => {
+          openConfirmModal(
+            "Xóa tài liệu",
+            `Bạn có chắc chắn muốn xóa "${doc.title}" khỏi Kho lưu trữ?`,
+            async () => {
+              await remove(ref(db, `rooms/${currentRoom}/docs/${docId}`));
+              await logActivity(`đã xóa "${doc.title}" khỏi Kho lưu trữ`);
+              showToast("Đã xóa tài liệu", "info");
+            }
+          );
+        });
+
+        item.appendChild(delBtn);
+        docList.appendChild(item);
+      });
+    }
+
+    // --- 4. CHAT NHÓM ---
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatCountBadge = document.getElementById("chatCountBadge");
+    const clearChatBtn = document.getElementById("clearChatBtn");
+
+    function formatMsgTime(ts) {
+      if (!ts) return "";
+      const d = new Date(Number(ts));
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function formatFullTime(ts) {
+      if (!ts) return "";
+      const d = new Date(Number(ts));
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleString("vi-VN", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    async function sendChatMessage() {
+      if (!currentRoom) return;
+      const text = (chatInput.value || "").trim();
+      if (!text) return;
+
+      const sender = getUserName();
+      currentUser = sender;
+      activeUserLabel.textContent = `👤 ${currentUser}`;
+
+      const msgRef = push(ref(db, `rooms/${currentRoom}/messages`));
+      await set(msgRef, {
+        text,
+        sender,
+        createdAt: Date.now()
+      });
+
+      chatInput.value = "";
+      chatInput.focus();
+    }
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await sendChatMessage();
+    });
+
+    chatInput.addEventListener("keydown", async (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        await sendChatMessage();
+      }
+    });
+
+    clearChatBtn.addEventListener("click", () => {
+      if (!currentRoom) return;
+      openConfirmModal(
+        "Xóa lịch sử chat",
+        "Xóa toàn bộ tin nhắn trong phòng chat này?",
+        async () => {
+          await set(ref(db, `rooms/${currentRoom}/messages`), {});
+          showToast("Đã xóa lịch sử chat", "info");
+        }
+      );
+    });
+
+    function renderChat() {
+      const entries = Object.entries(roomData.messages || {}).sort(
+        (a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0)
+      );
+
+      chatCountBadge.textContent = `(${entries.length})`;
+      chatMessages.innerHTML = "";
+
+      if (entries.length === 0) {
+        chatMessages.innerHTML = `<div class="chat-empty">Chưa có tin nhắn nào. Hãy gửi lời chào đầu tiên cho nhóm nhé! ✨</div>`;
+        return;
+      }
+
+      entries.forEach(([msgId, msg]) => {
+        const senderName = msg.sender || "Thành viên";
+        const isSelf = senderName === currentUser;
+
+        const bubble = document.createElement("div");
+        bubble.className = `chat-msg${isSelf ? " self" : ""}`;
+
+        const meta = document.createElement("div");
+        meta.className = "chat-meta";
+        meta.innerHTML = `
+          <span class="chat-sender">${escapeHtml(senderName)}${isSelf ? " (Bạn)" : ""}</span>
+          <span>${escapeHtml(formatMsgTime(msg.createdAt))}</span>
+        `;
+
+        const body = document.createElement("div");
+        body.className = "chat-body";
+        body.textContent = msg.text || "";
+
+        const footer = document.createElement("div");
+        footer.className = "chat-footer-row";
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "chat-del-btn";
+        delBtn.textContent = "Xóa";
+        delBtn.addEventListener("click", () => {
+          remove(ref(db, `rooms/${currentRoom}/messages/${msgId}`));
+        });
+
+        footer.appendChild(delBtn);
+        bubble.appendChild(meta);
+        bubble.appendChild(body);
+        bubble.appendChild(footer);
+        chatMessages.appendChild(bubble);
+      });
+
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // --- 5. NHẬT KÝ HOẠT ĐỘNG ---
+    const activityFeed = document.getElementById("activityFeed");
+    const activityCountBadge = document.getElementById("activityCountBadge");
+    const clearActivityBtn = document.getElementById("clearActivityBtn");
+
+    clearActivityBtn.addEventListener("click", () => {
+      if (!currentRoom) return;
+      openConfirmModal(
+        "Xóa nhật ký hoạt động",
+        "Toàn bộ lịch sử hoạt động của phòng sẽ bị xóa.",
+        async () => {
+          await set(ref(db, `rooms/${currentRoom}/activities`), {});
+          showToast("Đã xóa nhật ký hoạt động", "info");
+        }
+      );
+    });
+
+    function renderActivities() {
+      const entries = Object.entries(roomData.activities || {}).sort(
+        (a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0)
+      );
+      activityCountBadge.textContent = `(${entries.length})`;
+      activityFeed.innerHTML = "";
+
+      if (entries.length === 0) {
+        activityFeed.innerHTML = `<p style="color: var(--muted); font-size: 13.5px;">Chưa có hoạt động nào được ghi nhận.</p>`;
+        return;
+      }
+
+      entries.slice(0, 80).forEach(([, act]) => {
+        const actor = act.actor || "Thành viên";
+        const row = document.createElement("div");
+        row.className = "activity-item";
+        row.innerHTML = `
+          <div class="activity-main">
+            <span class="avatar-sm" style="background:${getAvatarColor(actor)}">${escapeHtml(getInitials(actor))}</span>
+            <div><strong>${escapeHtml(actor)}</strong> ${escapeHtml(act.text || "")}</div>
+          </div>
+          <span class="activity-time">${escapeHtml(formatFullTime(act.createdAt))}</span>
+        `;
+        activityFeed.appendChild(row);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
